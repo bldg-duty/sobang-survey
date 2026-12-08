@@ -91,7 +91,10 @@
   .field span{display:block;font-size:15px;font-weight:600;margin-bottom:6px}
   .field small{font-weight:400;color:var(--sub)}
   .field input{width:100%;font:inherit;font-size:17px;padding:14px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
-  .field input:focus{outline:none;border-color:var(--accent)}
+  .field input:focus,.field textarea:focus{outline:none;border-color:var(--accent)}
+  .field textarea{display:block;width:100%;font:inherit;font-size:17px;line-height:1.5;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);resize:vertical}
+  .field .note{display:block;margin-top:6px;font-size:14px}
+  .pain{margin-top:22px}
   .check{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:16px;cursor:pointer}
   .check input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--accent);flex:none}
   .consent{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:16px;font-size:14px;color:var(--sub)}
@@ -131,7 +134,7 @@
     <h1>소방 점검 업체에서 일하시는 분께<br>3분만 여쭤볼게요</h1>
     <p class="lead">건물 법정의무 일정 도구를 준비하고 있어요. 만들기 전에 현장에서 실제로 어떻게 일하시는지 먼저 듣고 싶어요.</p>
     <ul class="points">
-      <li><span class="ico">1</span><span><b>9문항, 누르기만 하면 돼요.</b> 문항에는 글 쓸 칸이 없어요.</span></li>
+      <li><span class="ico">1</span><span><b>9문항, 누르기만 하면 돼요.</b> 마지막 한 줄 의견은 적고 싶을 때만 적어요.</span></li>
       <li><span class="ico">2</span><span><b>이름·연락처를 묻지 않아요.</b> 답례를 원하실 때만 마지막에 적어요.</span></li>
       <li><span class="ico">3</span><span><b>판매나 가입 권유가 아니에요.</b> 업체별 답은 밖에 공개하지 않고, 여러 업체를 묶은 통계로만 써요.</span></li>
     </ul>
@@ -177,13 +180,18 @@
           <dt>항목</dt><dd>업체 이름, 휴대폰 번호 또는 이메일</dd>
           <dt>목적</dt><dd>답례 안내서나 설문 결과 전달, 원하실 때 통화 일정 잡기</dd>
           <dt>보관</dt><dd>목적을 마치면 바로 지우고, 늦어도 2027년 6월 30일에 지워요</dd>
-          <dt>저장</dt><dd>Google 스프레드시트(Google LLC, 미국 등 해외 서버)에 보내기를 누를 때 저장돼요</dd>
+          <dt>저장</dt><dd>Google 스프레드시트 (Google LLC, 미국 등 해외 <span style="white-space:nowrap">서버)에</span> 보내기를 누를 때 저장돼요</dd>
         </dl>
         <p style="margin:8px 0 0">동의하지 않으셔도 돼요. 그러면 설문 답만 남고 샘플은 보내 드릴 수 없어요.</p>
       </div>
       <input type="text" name="website" id="f-hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;height:0;width:0;opacity:0">
       <p class="err" id="f-err" role="alert"></p>
     </form>
+
+    <label class="field pain"><span>요즘 점검 일정이나 고객 관리에서 가장 번거로운 일이 있다면 한 줄로 적어 주세요 <small>(안 적으셔도 돼요)</small></span>
+      <textarea id="f-pain" maxlength="200" rows="2" placeholder="한 줄이면 충분해요"></textarea>
+      <small class="note">건물 이름이나 사람 이름은 빼고 적어 주세요.</small>
+    </label>
 
     <div class="cta-zone">
       <button class="btn" id="submit" type="button" disabled>보내기</button>
@@ -205,8 +213,9 @@
     <li>1~9번 답은 저희만 봐요. 도구를 만드는 데 쓰고, 이미 답하신 업체에 다시 알림을 보내지 않는 데 써요. 밖으로는 여러 업체 답을 묶은 통계로만 내보내요.</li>
     <li>업체 구분 코드와 답의 연결은 결과를 정리한 뒤, 늦어도 2027년 6월 30일에 끊어요. 그 뒤에는 어느 업체의 답인지 알 수 없는 통계만 남아요.</li>
     <li>9번까지 답하시면 답이 먼저 저장돼요. 마지막 화면에서 그만두셔도 답은 남아요.</li>
-    <li>업체 이름과 연락처는 답례나 결과를 원하실 때만, 동의를 받고 적어요. 안내서·결과 전달과 통화 일정에만 쓰고, 목적을 마치면 바로, 늦어도 2027년 6월 30일에 지워요.</li>
-    <li>처리하는 곳은 플로우컴이에요. 응답은 보내기를 누를 때 인터넷으로 Google 스프레드시트(Google LLC, 미국 등 해외 서버)에 저장돼요. 저장 말고는 다른 곳에 넘기지 않아요.</li>
+    <li>마지막 화면의 한 줄 의견은 적고 싶을 때만 적어요. 1~9번 답과 같이 다뤄요. 건물 이름이나 사람 이름이 들어 있으면 저희가 지워요.</li>
+    <li>업체 이름과 연락처는 답례나 결과를 원하실 때만, 동의를 받고 적어요. <span style="white-space:nowrap">안내서·결과</span> 전달과 통화 일정에만 쓰고, 목적을 마치면 바로, 늦어도 2027년 6월 30일에 지워요.</li>
+    <li>처리하는 곳은 플로우컴이에요. 응답은 보내기를 누를 때 인터넷으로 Google 스프레드시트 (Google LLC, 미국 등 해외 <span style="white-space:nowrap">서버)에</span> 저장돼요. 저장 말고는 다른 곳에 넘기지 않아요.</li>
     <li>내 답이나 연락처를 보거나 고치거나 지워 달라고 언제든 말씀하실 수 있어요.</li>
   </ul>
   <p id="privacy-contact" style="margin:8px 0 16px;color:var(--sub)">지워 달라고 하시거나 궁금한 점은 이 링크를 받으신 문자나 메일로 답장해 주세요.</p>
@@ -385,7 +394,7 @@ $("#f-contact").addEventListener("input", e => {
 
 $("#submit").onclick = async () => {
   const v = state.gift;
-  const payload = { stage: "final", gift: v, company: "", contact: "", call: "", agree: "" };
+  const payload = { stage: "final", gift: v, company: "", contact: "", call: "", agree: "", pain: $("#f-pain").value.trim().replace(/\s+/g, " ").slice(0, 200) };
   if (v !== "괜찮음") {
     const company = $("#f-company").value.trim();
     const contact = $("#f-contact").value.trim();
